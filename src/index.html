@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election</title>
+    <!-- Link to Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom CSS styles go here */
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+    
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 800px;
+            padding: 30px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            background-color: #f7f5f5;
+            border-radius: 10px;
+        }
+    
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+    
+        .text-center {
+            text-align: center;
+        }
+    
+        #loader {
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+    
+        #account {
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+    
+        #content {
+            display: none;
+            margin-top: 30px;
+        }
+    
+        table {
+            width: 100%;
+        }
+    
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+    
+        /* Additional Custom CSS styles */
+        /* Style for the Election Results table header */
+        th {
+            background-color: #007bff;
+            color: #0979ea;
+        }
+    
+        /* Style for table rows (alternating background colors) */
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    
+        /* Style for the "Vote" button */
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            padding: 20px 40px;
+            margin-top: 10px;
+            border-radius: 5px; /* Add rounded corners to the button */
+            transition: background-color 0.3s ease; /* Add smooth transition effect */
+        }
+    
+        /* Hover effect for the "Vote" button */
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+    
+        /* Style for the "Thank you for voting!" message */
+        #hasVoted {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #28a745;
+            font-weight: bold;
+        }
+    
+        /* Style for the candidate dropdown select */
+        #candidatesSelect {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+    
+        /* Style for the form label */
+        label {
+            font-weight: bold;
+        }
+    
+        /* Add a subtle box shadow to the card */
+        .card {
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
+        }
+    
+        /* Style for the page header */
+        .page-header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+    
+        /* Style for the page footer */
+        .page-footer {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+    
+        /* Style for the container within the card */
+        .container {
+            padding: 20px;
+        }
+    </style>
+    
+    
+</head>
+<body>
+    <div style="width: 40%; margin: 50px auto" class="card">
+            <!-- Account address will be rendered here -->
+            <center id="account" style="margin-top: 20px"></center>
+
+            <!-- Loading will appear until blockchain data is loaded -->
+            <center id='loader' style="margin:20px;">Loading...</center>
+            
+            <br><br>
+            
+            <!-- Blockchain data would appear here -->
+            <div id="content" style="display:none" class="container" style="margin-top:30px;">
+                <!-- Table for fetching election data of the candidates -->
+                <table class="table table-bordered">
+                    <tr>
+                        <td>#</td>=
+                        <td>Name</td>
+                        <td>Votes</td>
+                    </tr>
+                    <tbody id="candidateResults">
+    
+                    </tbody>
+                </table>
+    
+                <!-- Form to submit vote to a candidate -->
+                <form onSubmit="App.castVote(); return false;" style="display:none">
+                    <div class="form-group">
+                        <label>Select Candidate</label>
+                        <center>
+                            <select class="form-control" id="candidatesSelect">
+                                <option>Select here...</option>
+                            </select><br>
+                            <input type="submit" class="btn btn-primary" value="Vote">
+                        </center>
+                    </div>
+                </form>
+    
+                <!-- This would appear and form will be hidden if the address has already voted -->
+                <div id="hasVoted" style="display:none; text-align: center">
+                    <b>Thank you for voting !!!</b>
+                </div>
+            </div>
+        </div>
+  </body>
+
+  <!--jQuery CDN-->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  
+  <!--web3 module for interacting with blockchain-->
+  <script language="javascript" type="text/javascript" src="https://cdn.jsdelivr.net/gh/ethereum/web3.js@1.0.0-beta.34/dist/web3.js"></script>
+
+  <!--Truffle Contract module for interacting with smart contract in javascript-->
+  <script src="https://rajranjan0608.github.io/ethereum-electionVoting/src/contract.js"></script>
+
+  <!--Our custom javascript code for interaction-->
+  <script type="module" language="javascript" src="index.js"></script>
+</html>
